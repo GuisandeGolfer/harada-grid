@@ -99,3 +99,11 @@ After you've poked at it, tell me what to fix or refine.
 - **Backup export/import (free + Pro):** Charts dialog → Export writes `open-window-64-backup-YYYY-MM-DD.json` (`{app, version:1, exported, charts:[state…]}`); Import accepts that or a single raw chart object. Free import restores the first chart; Pro import adds all. A warning in the Charts dialog and footer tells users that clearing browser data, or 7 days without a visit in Safari, erases local charts.
 - **Upgrade prompt placement (2026-10-31):** the primary nudge is now inside the focus card when a free user opens an empty action cell after ~half the chart is filled. It shows one finished template (the Ohtani-style chart's goal + eight themes) and opens the Pro dialog; the Charts-dialog "another chart" limit prompt stays as a secondary path. Pro copy now leads with "one $9 payment, no account, same key on every device." Based on the first r/SideProject comment.
 - **Template preview before paying (2026-10-31):** whenever the Pro dialog is opened for a specific template (the blank-cell hint, or a locked Pro template in the picker), it shows a read-only 9×9 preview of that template beside the buy button. The preview is built from `stateFromTemplate` into static cells and never touches `state` or storage. After unlocking, the previewed template is added as a new chart.
+
+---
+
+## Analytics and site pages (added 2026-12-23)
+
+- **GoatCounter, page views plus seven named events.** Chosen because it sets no cookies and stores no IP addresses, so no consent banner was added. Events carry only a fixed name; chart text never leaves the page. Share links keep the chart after `#`, which the counter does not read.
+- **`chart_started` means typing the first text into an empty grid.** Loading a template sends `template_selected` instead, so the two don't double count. Printing with Ctrl+P is not counted as `print_clicked`.
+- **`about.html`, `privacy.html`, `contact.html`** are linked from every footer. Contact goes through Gumroad; no email address is published.

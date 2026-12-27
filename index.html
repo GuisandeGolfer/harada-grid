@@ -21,7 +21,7 @@
 <meta name="twitter:title" content="Ohtani Mandala Chart Maker: Free 9×9 Goal Grid" />
 <meta name="twitter:description" content="Make the 64-action goal chart Shohei Ohtani used in high school. Free, no sign-up." />
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Open Window 64","alternateName":["Ohtani Mandala Chart Maker","Harada Method Goal Grid"],"url":"https://harada-grid.com/","applicationCategory":"LifestyleApplication","operatingSystem":"Any (web browser)","description":"Free online maker for the 9×9 mandala chart (Harada Method / Open Window 64) that Shohei Ohtani used to plan his goals in high school.","offers":[{"@type":"Offer","price":"0","priceCurrency":"USD","name":"Free"},{"@type":"Offer","price":"9","priceCurrency":"USD","name":"Pro (one-time)"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a mandala chart?","acceptedAnswer":{"@type":"Answer","text":"A mandala chart (also called a Mandalart or “Open Window 64”) is a 9×9 grid for breaking one big goal into eight supporting themes and 64 concrete actions. The center 3×3 block holds your goal and themes. Each theme is then repeated at the center of an outer block, surrounded by its eight actions."}},{"@type":"Question","name":"What is the Harada Method?","acceptedAnswer":{"@type":"Answer","text":"The Harada Method is a goal-achievement system developed by Takashi Harada, a former track coach in Japan. The 64-cell chart is its best-known tool. It's used by athletes, students, and businesses to turn a long-term goal into daily habits."}},{"@type":"Question","name":"Is it free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Making, saving, sharing, printing, and exporting a chart is free, with no sign-up. An optional one-time Pro upgrade adds unlimited saved charts and eight premium filled-in templates, including an Ohtani-style chart."}},{"@type":"Question","name":"Where is my chart saved?","acceptedAnswer":{"@type":"Answer","text":"Only in your browser on this device. Nothing is sent to a server. Clearing your browser data, or 7 days without a visit in Safari, erases it, so use Charts → Export backup to keep a copy."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a mandala chart?","acceptedAnswer":{"@type":"Answer","text":"A mandala chart (also called a Mandalart or “Open Window 64”) is a 9×9 grid for breaking one big goal into eight supporting themes and 64 concrete actions. The center 3×3 block holds your goal and themes. Each theme is then repeated at the center of an outer block, surrounded by its eight actions."}},{"@type":"Question","name":"What is the Harada Method?","acceptedAnswer":{"@type":"Answer","text":"The Harada Method is a goal-achievement system developed by Takashi Harada, a former track coach in Japan. The 64-cell chart is its best-known tool. It's used by athletes, students, and businesses to turn a long-term goal into daily habits."}},{"@type":"Question","name":"Is it free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Making, saving, sharing, printing, and exporting a chart is free, with no sign-up. An optional one-time Pro upgrade adds unlimited saved charts and eight premium filled-in templates, including an Ohtani-style chart."}},{"@type":"Question","name":"Where is my chart saved?","acceptedAnswer":{"@type":"Answer","text":"Only in your browser on this device. Your chart is never sent to a server. Clearing your browser data, or 7 days without a visit in Safari, erases it, so use Charts → Export backup to keep a copy."}}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -455,7 +455,7 @@
         </details>
         <details>
           <summary>Where is my chart saved?</summary>
-          <p>Only in your browser on this device. Nothing is sent to a server. Clearing your browser data, or 7 days without a visit in Safari, erases it, so use Charts → Export backup to keep a copy.</p>
+          <p>Only in your browser on this device. Your chart is never sent to a server. Clearing your browser data, or 7 days without a visit in Safari, erases it, so use Charts → Export backup to keep a copy.</p>
         </details>
       </div>
     </section>
@@ -465,9 +465,10 @@
 
   <footer>
     The Harada Method's Mandalart: one central goal, eight supporting themes, sixty-four concrete actions.
-    Everything stays on your device — sharing puts the chart in the link itself.
+    Your charts stay on your device — sharing puts the chart in the link itself.
     Because nothing is stored on a server, clearing your browser data (or 7 days without a visit in Safari) erases your charts. Use <strong>Charts → Export backup</strong> to keep a copy.
     <span id="proStatus"></span>
+    <br><a href="/about.html">About</a> · <a href="/privacy.html">Privacy</a> · <a href="/contact.html">Contact</a>
   </footer>
 
   <div id="backdrop"></div>
@@ -819,6 +820,10 @@
     return state.actions[d.t][d.a];
   }
 
+  /* ============================ analytics ============================ */
+  // GoatCounter events: a fixed name only. Never pass chart text, titles or share links here.
+  function track(name){ try{ window.goatcounter?.count?.({path:name,title:name,event:true}); }catch(e){} }
+
   /* ============================ persistence ============================ */
   function save(){ if(!readOnly){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){} if(isPro()) saveLibrary(); } }
   function load(){
@@ -1031,7 +1036,7 @@
     nameI.value=cell.name; descI.value=cell.desc;
     nameI.readOnly=readOnly; descI.readOnly=readOnly;
     if(!readOnly){
-      const onInput=()=>{ cell.name=nameI.value; cell.desc=descI.value; paintGrid(); save(); };
+      const onInput=()=>{ const wasEmpty=!hasGridContent(); cell.name=nameI.value; cell.desc=descI.value; paintGrid(); save(); if(wasEmpty&&hasGridContent()) track("chart_started"); };
       nameI.addEventListener("input",onInput); descI.addEventListener("input",onInput);
     }
     card.querySelector("#cardClose").addEventListener("click",closeCard);
@@ -1155,7 +1160,7 @@
     const url=cv.toDataURL("image/png");
     const a=document.createElement("a"); a.href=url;
     a.download=(state.title||"open-window-64").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+".png";
-    a.click(); toast("Image saved");
+    a.click(); toast("Image saved"); track("png_exported");
   }
   function roundRect(x,px,py,w,h,r){ x.beginPath(); x.moveTo(px+r,py); x.arcTo(px+w,py,px+w,py+h,r); x.arcTo(px+w,py+h,px,py+h,r); x.arcTo(px,py+h,px,py,r); x.arcTo(px,py,px+w,py,r); x.closePath(); }
   function wrapText(ctx,text,cx,cy,maxW,lh){
@@ -1176,13 +1181,13 @@
   });
   function loadTemplate(template){
     if(isPro()){
-      addChart(stateFromTemplate(template)); templateDialog.close();
+      addChart(stateFromTemplate(template)); templateDialog.close(); track("template_selected");
       toast("Template added as a new chart");
       return;
     }
     if(hasChartContent()&&!confirm("Replace your current chart with this template? Your current chart will be overwritten on this device.")) return;
     state=stateFromTemplate(template);
-    paintGrid(); save(); templateDialog.close();
+    paintGrid(); save(); templateDialog.close(); track("template_selected");
     toast("Template loaded — make it yours");
   }
   TEMPLATES.forEach(template=>{
@@ -1206,6 +1211,7 @@
   const licenseMsg=document.getElementById("licenseMsg");
   let afterUnlock=null;
   document.getElementById("proBuy").href=GUMROAD_URL;
+  document.getElementById("proBuy").addEventListener("click",()=>track("checkout_clicked"));
   const proPreview=document.getElementById("proPreview");
   // Read-only mini grid of a template: static cells built from stateFromTemplate, never touches `state`.
   function renderProPreview(template){
@@ -1237,7 +1243,7 @@
     renderProPreview(previewTemplate||null);
     licenseMsg.textContent="";
     afterUnlock=then||null;
-    proDialog.showModal();
+    proDialog.showModal(); track("pro_opened");
   }
   function paintProStatus(){
     const el=document.getElementById("proStatus");
@@ -1354,6 +1360,7 @@
   templateDialog.addEventListener("click",e=>{ if(e.target===templateDialog) templateDialog.close(); });
   document.getElementById("btnStartGoal").addEventListener("click",()=>openCard(4,4,cellEls[4][4]));
   function printChart(blankWorksheet){
+    track("print_clicked");
     document.body.classList.toggle("print-blank",blankWorksheet);
     requestAnimationFrame(()=>{
       window.print();
@@ -1362,6 +1369,7 @@
   }
   document.getElementById("title").addEventListener("input",e=>{ state.title=e.target.value; save(); });
   document.getElementById("btnShare").addEventListener("click",async()=>{
+    track("share_clicked");
     const url=location.origin+location.pathname+"#c="+encodeState(state);
     try{ await navigator.clipboard.writeText(url); toast("Share link copied to clipboard"); }
     catch(e){ location.hash="c="+encodeState(state); toast("Link in address bar — copy it"); }
@@ -1414,5 +1422,6 @@
   boot();
 })();
 </script>
+<script data-goatcounter="https://diegoguisande.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
