@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ohtani Goal Sheet: Structure, Example, Blank Template</title>
+<meta name="description" content="What Shohei Ohtani wrote on his high school goal sheet, how the 9×9 grid works, and the same structure filled in for an ordinary goal. Free blank template." />
+<link rel="canonical" href="https://harada-grid.com/ohtani-goal-sheet.html" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://harada-grid.com/ohtani-goal-sheet.html" />
+<meta property="og:site_name" content="Open Window 64" />
+<meta property="og:title" content="Ohtani Goal Sheet: Structure, Example, Blank Template" />
+<meta property="og:description" content="What Ohtani wrote on his high school goal sheet, how the grid works, and the same structure filled in for an ordinary goal." />
+<meta property="og:image" content="https://harada-grid.com/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Ohtani Goal Sheet: Structure, Example, Blank Template","description":"What Shohei Ohtani wrote on his high school goal sheet, how the 9×9 grid works, and the same structure filled in for an ordinary goal.","url":"https://harada-grid.com/ohtani-goal-sheet.html","image":"https://harada-grid.com/og-image.png","datePublished":"2026-12-29","dateModified":"2026-12-29","author":{"@type":"Organization","name":"Open Window 64","url":"https://harada-grid.com/"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --paper:#f7f4ee;
+    --paper-2:#fffdfa;
+    --ink:#1b1916;
+    --ink-soft:#6c6760;
+    --line:#e1dbd0;
+    --line-strong:#3a352e;
+    --seal:#c0392b;
+    --seal-soft:#c0392b14;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:radial-gradient(120% 100% at 50% -10%, #fffdfa 0%, var(--paper) 55%, #f1ece3 100%) fixed;
+    color:var(--ink);font-family:"Hanken Grotesk",system-ui,sans-serif;
+    font-size:17px;line-height:1.62;-webkit-font-smoothing:antialiased;min-height:100vh;
+  }
+  header,main,footer{max-width:940px;margin:0 auto;padding-left:20px;padding-right:20px}
+  header{padding-top:30px}
+  .kicker{
+    font-size:11px;letter-spacing:.3em;text-transform:uppercase;font-weight:600;
+    color:var(--seal);text-decoration:none;
+  }
+  h1,h2,h3{font-family:"Fraunces",serif;font-weight:600;letter-spacing:-.01em}
+  h1{font-size:clamp(33px,5.6vw,52px);line-height:1.06;margin:0 0 18px}
+  h2{font-size:clamp(25px,4vw,33px);line-height:1.18;margin:0 0 14px}
+  h3{font-size:20px;line-height:1.25;margin:0 0 6px}
+  p{margin:0 0 16px}
+  main a,footer a{color:var(--seal);text-underline-offset:3px}
+  section{margin-top:60px}
+  section > p,section > ul{max-width:700px}
+  ul{padding-left:22px;margin:0 0 16px}
+  li{margin-bottom:8px}
+  .lede{font-size:19px;line-height:1.55;color:var(--ink-soft)}
+  .btn{
+    display:inline-block;padding:12px 18px;border-radius:8px;background:var(--seal);
+    font-size:15px;font-weight:600;text-decoration:none;
+  }
+  main a.btn{color:#fff}
+  .btn:hover{background:#a93226}
+  .note{font-size:14.5px;line-height:1.5;color:var(--ink-soft)}
+
+  /* opening */
+  .hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:44px;align-items:center;margin-top:30px}
+  .hero p:last-child{margin-bottom:0}
+  figure{margin:0}
+  .hero svg{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 30px 60px -38px rgba(27,25,22,.6)}
+  figcaption{margin-top:12px;font-size:14px;line-height:1.45;color:var(--ink-soft)}
+
+  /* 3x3 blocks */
+  .nine{
+    list-style:none;margin:0;padding:5px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;
+    background:var(--line-strong);border-radius:12px;
+  }
+  .nine li{
+    margin:0;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;text-align:center;
+    padding:6px;border-radius:5px;background:var(--paper-2);
+    font-size:13.5px;line-height:1.22;overflow-wrap:break-word;
+  }
+  .nine .mid{background:#fff;box-shadow:inset 0 0 0 2px var(--seal);font-weight:700}
+  .nine .core{background:var(--ink);color:#fff;font-weight:600}
+  .center li{font-size:15px;font-weight:600}
+  .center .pitch{background:#fff}
+  .center .person{background:#f6dcd6}
+
+  .split{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:36px;align-items:center;margin:24px 0 0}
+  .split p:last-child{margin-bottom:0}
+  .key{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0 0;font-size:14px;color:var(--ink-soft)}
+  .key span{display:inline-flex;align-items:center;gap:7px}
+  .key i{width:13px;height:13px;border-radius:3px;border:1px solid var(--line-strong);background:#fff}
+  .key .p{background:#f6dcd6}
+
+  /* theme rows */
+  .rows{margin:26px 0 14px;border-top:2px solid var(--ink)}
+  .rows div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 24px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .rows dt{font:600 19px/1.3 "Fraunces",serif}
+  .rows dd{margin:0;font-size:16px;line-height:1.5}
+
+  /* target against outcome */
+  .outcome{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:22px 0}
+  .outcome > div{padding:22px;border:1px solid var(--line);border-radius:12px;background:var(--paper-2)}
+  .outcome strong{display:block;font:600 clamp(26px,4.4vw,36px)/1.1 "Fraunces",serif;margin-bottom:8px}
+  .outcome p{margin:0;font-size:15.5px;line-height:1.5;color:var(--ink-soft)}
+
+  .lessons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 40px;margin-top:24px}
+  .lessons p{margin:0;font-size:16px;line-height:1.55}
+
+  /* worked example */
+  .blocks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 32px;margin-top:32px}
+  .blocks article{display:flex;flex-direction:column}
+  .blocks .from{margin:0 0 6px;font-size:13.5px;font-weight:600;color:var(--seal)}
+  .blocks .why{font-size:15.5px;line-height:1.5;color:var(--ink-soft);margin:0 0 14px}
+  .blocks .nine{margin-top:auto}
+
+  .start{padding:30px 28px;border:1px solid #c0392b33;border-radius:14px;background:var(--seal-soft)}
+  .start ol{max-width:680px;padding-left:22px;margin:0 0 20px}
+  .sources{font-size:15px;line-height:1.5}
+  footer{padding-top:34px;padding-bottom:44px;font-size:13px;line-height:1.5;color:var(--ink-soft)}
+
+  @media (max-width:760px){
+    .hero,.split,.blocks,.lessons{grid-template-columns:minmax(0,1fr)}
+    .hero{gap:30px;margin-top:24px}
+    .hero figure{max-width:380px}
+    .split{gap:22px}
+    .split figure,.blocks .nine{width:100%;max-width:440px}
+    .blocks .nine{margin-top:0}
+    .lessons{gap:22px}
+    section{margin-top:50px}
+  }
+  @media (max-width:560px){
+    .rows div{grid-template-columns:minmax(0,1fr)}
+    .outcome{grid-template-columns:minmax(0,1fr)}
+    .nine li{font-size:12.5px;padding:5px 4px}
+    .center li{font-size:13.5px}
+    .start{padding:24px 18px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <a class="kicker" href="/">Open Window 64</a>
+</header>
+<main>
+  <div class="hero">
+    <div>
+      <h1>Ohtani goal sheet: structure, example and blank template</h1>
+      <p class="lede">As a first-year high school student, Shohei Ohtani put one goal in the middle of a 9×9 grid and surrounded it with eight themes and 64 smaller entries. Here is what he wrote, what happened next, and the same structure filled in for someone who doesn't play baseball.</p>
+      <p><a class="btn" href="/">Open a blank goal sheet</a></p>
+    </div>
+    <figure>
+      <svg viewBox="0 0 300 300" role="img" aria-label="Diagram of the 9 by 9 goal sheet. The goal is in the center square with eight themes around it. An arrow shows one theme being copied to the middle of the block above, where eight actions surround it.">
+        <defs>
+          <g id="ring">
+            <rect width="28" height="28" rx="3"/><rect x="31" width="28" height="28" rx="3"/><rect x="62" width="28" height="28" rx="3"/>
+            <rect y="31" width="28" height="28" rx="3"/><rect x="62" y="31" width="28" height="28" rx="3"/>
+            <rect y="62" width="28" height="28" rx="3"/><rect x="31" y="62" width="28" height="28" rx="3"/><rect x="62" y="62" width="28" height="28" rx="3"/>
+          </g>
+          <g id="outer">
+            <use href="#ring" fill="#fffdfa"/>
+            <rect x="32" y="32" width="26" height="26" rx="3" fill="#fff" stroke="#c0392b" stroke-width="2"/>
+          </g>
+        </defs>
+        <rect width="300" height="300" fill="#3a352e"/>
+        <use href="#outer" x="8" y="8"/><use href="#outer" x="105" y="8"/><use href="#outer" x="202" y="8"/>
+        <use href="#outer" x="8" y="105"/><use href="#outer" x="202" y="105"/>
+        <use href="#outer" x="8" y="202"/><use href="#outer" x="105" y="202"/><use href="#outer" x="202" y="202"/>
+        <use href="#ring" x="105" y="105" fill="#f6dcd6"/>
+        <rect x="136" y="136" width="28" height="28" rx="3" fill="#1b1916"/>
+        <text x="150" y="153.5" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-size="10" font-weight="700" fill="#fff">Goal</text>
+        <rect x="136" y="105" width="28" height="28" rx="3" fill="#c0392b"/>
+        <rect x="136" y="39" width="28" height="28" rx="3" fill="#c0392b"/>
+        <path d="M150 105V74M144.500 80L150 73L155.500 80" fill="none" stroke="#c0392b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <figcaption>The goal sits in the center. Each theme around it is copied to the middle of its own outer block, where eight actions surround it.</figcaption>
+    </figure>
+  </div>
+
+  <section>
+    <h2>The center: one goal, eight themes</h2>
+    <div class="split">
+      <figure>
+        <ul class="nine center">
+          <li class="pitch">Body</li><li class="pitch">Control</li><li class="pitch">Sharpness</li>
+          <li class="person">Mental</li><li class="core">First pick of 8 teams</li><li class="pitch">Speed: 160 km/h</li>
+          <li class="person">Character</li><li class="person">Luck</li><li class="pitch">Breaking balls</li>
+        </ul>
+        <div class="key"><span><i></i> Body and pitching</span><span><i class="p"></i> Mind and conduct</span></div>
+      </figure>
+      <div>
+        <p>“First pick of 8 teams” makes sense once you know how Japan's draft works. <a href="https://en.wikipedia.org/wiki/2012_Nippon_Professional_Baseball_draft">Several teams can name the same player in the first round</a>, and a lottery decides who gets to negotiate with him. Ohtani was aiming to be wanted by eight of the twelve teams at once.</p>
+        <p>Five themes would make a player better on the mound. The other three, which hold 24 of the 64 entries, are about how he thinks and how he treats people.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>What he wrote around each theme</h2>
+    <p>These are four entries from each block, in our own English. A <a href="https://blog.mylifenote.ai/harada-method-template/">transcription of all 64 with the Japanese beside it</a> is on the My Life Note blog, which says it worked from a 2013 newspaper photo of the sheet.</p>
+    <dl class="rows">
+      <div><dt>Body</dt><dd>Front squat 90 kg. Back squat 130 kg. Flexibility. Seven bowls at night and three in the morning.</dd></div>
+      <div><dt>Control</dt><dd>Strengthen the core. A steady release point. Don't open the body early. Remove anxiety.</dd></div>
+      <div><dt>Sharpness</dt><dd>Stronger wrists. Let the lower body lead. Release the ball out in front. More spin.</dd></div>
+      <div><dt>Speed: 160 km/h</dt><dd>Gain weight. Strengthen the shoulders. Play catch with flat, hard throws. Pitch more.</dd></div>
+      <div><dt>Breaking balls</dt><dd>Finish the forkball. A sharper slider. An out pitch for left-handers. The same form as the fastball.</dd></div>
+      <div><dt>Mental</dt><dd>Cool head, hot heart. Don't swing between joy and gloom. Be strong in a jam. Care about teammates.</dd></div>
+      <div><dt>Character</dt><dd>Gratitude. Courtesy. Be someone people trust. Keep going.</dd></div>
+      <div><dt>Luck</dt><dd>See the whole block below.</dd></div>
+    </dl>
+
+    <div class="split">
+      <figure>
+        <ul class="nine">
+          <li>Greet people</li><li>Pick up litter</li><li>Clean my room</li>
+          <li>Take care of equipment</li><li class="mid">Luck</li><li>My attitude to umpires</li>
+          <li>Think positively</li><li>Be someone people root for</li><li>Read books</li>
+        </ul>
+      </figure>
+      <div>
+        <h3>The luck block, in full</h3>
+        <p>This is the part people remember. You can't schedule luck, so he wrote down ordinary behavior instead. Most of these squares are small, and several could be done before lunch by someone with no talent for baseball at all.</p>
+        <p>Harvard Business School's article on the chart calls this theme <a href="https://www.library.hbs.edu/working-knowledge/how-baseball-superstar-ohtani-crushes-his-goals">“karma.”</a> The Japanese word on the sheet, 運, is the everyday word for luck.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Did the goals come true?</h2>
+    <p>One famous number did. The one in the center didn't, at least not as written.</p>
+    <div class="outcome">
+      <div><strong>160 km/h</strong><p>Reached in July 2012, in a regional semifinal. <a href="https://www.nippon.com/en/japan-topics/g01204/">Nippon.com</a> reports it broke the amateur record. His coach also recalls finding a sheet reading “163 kilometers an hour” on the weight room wall.</p></div>
+      <div><strong>1 team, not 8</strong><p>Days before the 2012 draft, Ohtani said he would go straight to the American major leagues. <a href="https://en.wikipedia.org/wiki/2012_Nippon_Professional_Baseball_draft">Only the Nippon-Ham Fighters</a> still used their first pick on him, and he signed with them.</p></div>
+    </div>
+    <p>The sheet didn't cause any of this by itself, and nobody can say how much it helped. But by draft week he was aiming at a different league, and the center square no longer matched. When that happens to your goal, rewrite the chart.</p>
+  </section>
+
+  <section>
+    <h2>Where the sheet came from</h2>
+    <p>Ohtani's coach at Hanamaki Higashi High School, Hiroshi Sasaki, had his players fill one in. Accounts of the origin differ. Nippon.com says Sasaki <a href="https://www.nippon.com/en/japan-topics/g01204/">took the idea from business books and corporate training manuals</a>. Toyo Keizai says it is properly called <a href="https://toyokeizai.net/articles/-/695057?display=b">Open Window 64</a>, part of the method developed by Takashi Harada. Harada also describes Ohtani's sheet as an Open Window 64. You'll see it called a mandala chart too.</p>
+  </section>
+
+  <section>
+    <h2>What to copy, and what to do better</h2>
+    <p>Harada has reviewed the sheet himself. In <a href="https://president.jp/articles/-/26202">President Online</a> he calls it wonderful work for a first-year student, but only just a pass by the formal standard, with room to improve. The free part of the article doesn't list the faults, so the notes below are ours.</p>
+    <div class="lessons">
+      <div><h3>Copy: put numbers in it</h3><p>Eight teams, 160 km/h, 90 kg, 130 kg. Each one can be checked, so there's no arguing with yourself later about whether it happened.</p></div>
+      <div><h3>Copy: let actions repeat</h3><p>“Range of motion” appears in three blocks. Core and leg strength appear in two each. If one action serves several themes, that's a sign to do it first.</p></div>
+      <div><h3>Copy: save room for conduct</h3><p>Three themes out of eight have nothing to do with technique. Most goals need other people's help at some point.</p></div>
+      <div><h3>Improve: make every square doable</h3><p>“Clean my room” tells you what to do today. “Gratitude” doesn't. Write “thank one person by name” and you have something to tick off.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>The same structure for an ordinary goal</h2>
+    <p>Copying Ohtani's words won't help unless you pitch. Copying the job each theme does might. To test that, we invented a home baker who makes one decent loaf on Sundays and wants to run a market stall. They start on January 2, 2027, which leaves 18 weeks.</p>
+    <div class="split">
+      <figure>
+        <ul class="nine center">
+          <li class="pitch">Stamina</li><li class="pitch">Same loaf twice</li><li class="pitch">Crust and crumb</li>
+          <li class="person">Nerves</li><li class="core">Sell 24 loaves at the May 8 market</li><li class="pitch">24 loaves in a day</li>
+          <li class="person">Trust</li><li class="person">Luck</li><li class="pitch">Three breads</li>
+        </ul>
+        <div class="key"><span><i></i> Body and baking</span><span><i class="p"></i> Mind and conduct</span></div>
+      </figure>
+      <div>
+        <p>Why 24? Their oven holds four loaves, and a batch takes about an hour with reheating. Six batches is a long but possible Friday. Forty loaves would need a second oven, which makes it a different goal.</p>
+        <p>Each theme sits in the same position as the one it was adapted from, so you can compare the two grids.</p>
+      </div>
+    </div>
+
+    <div class="blocks">
+      <article>
+        <h3>Stamina</h3>
+        <p class="from">Adapted from Body</p>
+        <p class="why">Six hours of baking on Friday comes right before an early start on Saturday. It's a physical job, so the body gets a block.</p>
+        <ul class="nine">
+          <li>Walk 30 minutes on weekdays</li><li>Eat lunch before baking</li><li>Wear supportive shoes to bake</li>
+          <li>Sit down between batches</li><li class="mid">Stamina</li><li>Drink water with every batch</li>
+          <li>Lift flour with bent knees</li><li>In bed by 10 before big bakes</li><li>Rest the day after</li>
+        </ul>
+      </article>
+      <article>
+        <h3>Same loaf twice</h3>
+        <p class="from">Adapted from Control</p>
+        <p class="why">A pitcher repeats a release point. A baker repeats a loaf. Weighing and note-taking come first because they show what changed.</p>
+        <ul class="nine">
+          <li>Weigh everything in grams</li><li>Take the dough's temperature</li><li>Log every bake in one notebook</li>
+          <li>Change one thing per bake</li><li class="mid">Same loaf twice</li><li>Bake the base recipe weekly</li>
+          <li>Weigh each piece before shaping</li><li>Shape every loaf the same way</li><li>Check the oven with a thermometer</li>
+        </ul>
+      </article>
+      <article>
+        <h3>Crust and crumb</h3>
+        <p class="from">Adapted from Sharpness</p>
+        <p class="why">Consistent can still mean consistently dull. This block is about quality, with something to compare against each month.</p>
+        <ul class="nine">
+          <li>Practice scoring on spare dough</li><li>Preheat for 45 minutes</li><li>Add steam for the first 15 minutes</li>
+          <li>Try one bake a shade darker</li><li class="mid">Crust and crumb</li><li>Let loaves cool before slicing</li>
+          <li>Photograph one slice a week</li><li>Compare with a bakery loaf monthly</li><li>Ask a baker to critique one loaf</li>
+        </ul>
+      </article>
+      <article>
+        <h3>24 loaves in a day</h3>
+        <p class="from">Adapted from Speed: 160 km/h</p>
+        <p class="why">This is the theme with a number in its name. It climbs in steps, so a problem with tins or cooling space shows up in March, not May.</p>
+        <ul class="nine">
+          <li>Bake 4 in one batch by January 16</li><li>Bake 8 in a day by February 6</li><li>Bake 16 in a day by March 13</li>
+          <li>Bake 24 in a day by April 17</li><li class="mid">24 loaves in a day</li><li>Time every batch</li>
+          <li>Write an hour-by-hour plan</li><li>Borrow enough tins</li><li>Find space to cool 24 loaves</li>
+        </ul>
+      </article>
+      <article>
+        <h3>Three breads</h3>
+        <p class="from">Adapted from Breaking balls</p>
+        <p class="why">Ohtani's extra pitches shared the fastball's form. These extra breads share one dough, so variety doesn't triple the work.</p>
+        <ul class="nine">
+          <li>Choose three breads by January 31</li><li>Use one base dough for all three</li><li>Get the plain loaf right first</li>
+          <li>Add a seeded loaf in February</li><li class="mid">Three breads</li><li>Add a raisin loaf in March</li>
+          <li>Drop a bread that fails three times</li><li>Hold a blind tasting</li><li>Work out the cost of each loaf</li>
+        </ul>
+      </article>
+      <article>
+        <h3>Nerves</h3>
+        <p class="from">Adapted from Mental</p>
+        <p class="why">Asking a stranger for money is new to this person. Small sales come early, and the worry about unsold bread is settled in advance.</p>
+        <ul class="nine">
+          <li>Write down why I want the stall</li><li>Say the price aloud ten times</li><li>Sell four loaves to neighbors</li>
+          <li>Decide now where leftovers go</li><li class="mid">Nerves</li><li>Bake again within a week of a flop</li>
+          <li>Fix one fault at a time</li><li>Watch a stall for an hour</li><li>Ask a friend to help on May 8</li>
+        </ul>
+      </article>
+      <article>
+        <h3>Trust</h3>
+        <p class="from">Adapted from Character</p>
+        <p class="why">“Be someone people trust” becomes eight things a customer or market organizer would notice. The rules come first because they could stop the plan.</p>
+        <ul class="nine">
+          <li>Ask the local food authority about home baking</li><li>Get the market's rules in writing</li><li>List allergens on every loaf</li>
+          <li>Reply to messages the same day</li><li class="mid">Trust</li><li>Deliver when I said I would</li>
+          <li>Say when a loaf is a day old</li><li>Thank each taster by name</li><li>Ask what they wouldn't buy</li>
+        </ul>
+      </article>
+      <article>
+        <h3>Luck</h3>
+        <p class="from">Kept as Luck</p>
+        <p class="why">A good pitch by the entrance or a tip about a cheap mixer comes from people who already know you. These squares are how they get to.</p>
+        <ul class="nine">
+          <li>Greet three stallholders each visit</li><li>Buy from a different stall each time</li><li>Help someone pack up</li>
+          <li>Take spare bread next door</li><li class="mid">Luck</li><li>Return borrowed tins clean</li>
+          <li>Clean the kitchen before bed</li><li>Read one baking book a month</li><li>Bake one requested bread a month</li>
+        </ul>
+      </article>
+    </div>
+
+    <h3 style="margin-top:44px">Where the baker starts</h3>
+    <p>Not with 64 things. <a href="https://www.isixsigma.com/lean-methodology/the-harada-method-templates-to-measure-long-term-goal-achievement-part-2-of-2/">iSixSigma's guide to the Harada Method</a> suggests a daily check sheet of no more than ten items. In the first two weeks this person does six:</p>
+    <ul>
+      <li><strong>Two questions to settle:</strong> the food authority's rules and the market's rules.</li>
+      <li><strong>Four routines:</strong> weigh in grams, log every bake, bake the base recipe weekly, and clean the kitchen before bed.</li>
+    </ul>
+  </section>
+
+  <section class="start">
+    <h2>Use the blank template</h2>
+    <ol>
+      <li><strong>On screen:</strong> open the chart maker, tap the dark center square and write your goal. Themes copy themselves to the outer blocks. It's free, needs no sign-up and saves in your browser.</li>
+      <li><strong>On paper:</strong> scroll below the chart and press “Print a blank worksheet.” Choose “Save as PDF” in the print window if you want a file.</li>
+      <li><strong>From an example:</strong> press Templates for six free filled-in charts, including one for hitting a baseball. An Ohtani-style pitching chart is part of the paid Pro version.</li>
+    </ol>
+    <a class="btn" href="/">Make your goal sheet</a>
+  </section>
+  <p style="margin-top:24px">Need help with the wording? Read <a href="/how-to-fill-out-open-window-64.html">how to fill out an Open Window 64 chart</a>. For a sports goal at beginner level, see the <a href="/harada-method-fitness-goal-example.html">first 5K example</a>.</p>
+
+  <section>
+    <h2>Sources</h2>
+    <ul class="sources">
+      <li><a href="https://www.nippon.com/en/japan-topics/g01204/">Nippon.com</a>: Coach Sasaki, the goal sheet, and the 160 and 163 km/h targets.</li>
+      <li><a href="https://blog.mylifenote.ai/harada-method-template/">My Life Note</a>: transcription of the 64 entries. We found one full text transcription, so treat the fine detail with some care.</li>
+      <li><a href="https://diamond.jp/articles/-/328124">Diamond Online</a> (Japanese): the center goal and eight themes, citing Sports Nippon.</li>
+      <li><a href="https://www.library.hbs.edu/working-knowledge/how-baseball-superstar-ohtani-crushes-his-goals">Harvard Business School Working Knowledge</a>: the themes and several of the entries.</li>
+      <li><a href="https://president.jp/articles/-/26202">President Online</a> (Japanese, partly paywalled): Takashi Harada on Ohtani's sheet.</li>
+      <li><a href="https://toyokeizai.net/articles/-/695057?display=b">Toyo Keizai Online</a> (Japanese): the name Open Window 64.</li>
+      <li><a href="https://en.wikipedia.org/wiki/2012_Nippon_Professional_Baseball_draft">Wikipedia</a>: the 2012 draft.</li>
+      <li><a href="https://www.isixsigma.com/lean-methodology/the-harada-method-templates-to-measure-long-term-goal-achievement-part-2-of-2/">iSixSigma</a>: the daily check sheet.</li>
+    </ul>
+    <p class="note">The baker is invented, and the batch times and dates are part of the example. Rules for selling home-baked food vary by place, so check yours before you sell anything.</p>
+  </section>
+</main>
+<footer>
+  <a href="/">Open Window 64</a> is an independent tool. It is not affiliated with or endorsed by Shohei Ohtani, Takashi Harada or Hanamaki Higashi High School.
+  <br><a href="/about.html">About</a> · <a href="/privacy.html">Privacy</a> · <a href="/contact.html">Contact</a>
+</footer>
+<script data-goatcounter="https://diegoguisande.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
