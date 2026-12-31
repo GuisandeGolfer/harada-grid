@@ -1,0 +1,55 @@
+# Secrets & local credentials — never commit or deploy
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+id_rsa*
+secrets/
+credentials/
+credentials*.json
+
+# Agent tooling / locally installed skills (never ship)
+.agents/
+.claude/
+.opencode/
+.cursor/
+.codex/
+*.local
+
+# Skill outputs, renders, scratch
+brag-output*/
+renders/
+work/
+.thumbnails/
+.waveform-cache/
+
+# Dependencies / build output / caches
+node_modules/
+dist/
+build/
+.next/
+.venv/
+__pycache__/
+*.pyc
+.playwright-mcp/
+.codesk/
+.fireside/
+.netlify/
+
+# OS / editor cruft
+.DS_Store
+**/.DS_Store
+Thumbs.db
+*.swp
+*~
+.vscode/
+.idea/
+
+# Logs, temp, backups
+logs/
+*.log
+*.bak
+*.tmp
+*.orig
