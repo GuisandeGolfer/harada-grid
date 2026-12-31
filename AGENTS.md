@@ -41,8 +41,10 @@ description, canonical, OG tags, WebApplication JSON-LD, ~750 words of visible c
   Other files: `DECISIONS.md` (feature list, rationale, data model — read it),
   `SERVING.md` (run/host options), `docs/superpowers/specs/` (original design spec).
 - **Hosting (verified 2026-07-06):** served by **Netlify** on `harada-grid.com`
-  (`server: Netlify` response header). GitHub Pages is NOT enabled. There is no
-  `netlify.toml` or `.netlify/` in the repo. **Netlify auto-deploys from `main`**
+  (`server: Netlify` response header). GitHub Pages is NOT enabled. `netlify.toml`
+  sets security headers/CSP and returns 404 for the internal docs (`AGENTS.md`,
+  `CLAUDE.md`, `DECISIONS.md`, `SEO_TOOL_ROADMAP.md`, `SERVING.md`, `docs/*`);
+  keep it that way when adding files. **Netlify auto-deploys from `main`**
   (verified 2026-11-03: a push was live in ~20s). Procedure: commit, push to `main`,
   then verify every changed file live, e.g. `curl -s https://harada-grid.com | md5sum`
   vs `md5sum index.html`, and the same for any other file you touched. If they differ
