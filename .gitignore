@@ -10,6 +10,9 @@ secrets/
 credentials/
 credentials*.json
 
+# Internal notes / agent docs (existing tracked files stay tracked; new ones stay local)
+*.md
+
 # Agent tooling / locally installed skills (never ship)
 .agents/
 .claude/
