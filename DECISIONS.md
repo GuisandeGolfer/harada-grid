@@ -107,3 +107,12 @@ After you've poked at it, tell me what to fix or refine.
 - **GoatCounter, page views plus seven named events.** Chosen because it sets no cookies and stores no IP addresses, so no consent banner was added. Events carry only a fixed name; chart text never leaves the page. Share links keep the chart after `#`, which the counter does not read.
 - **`chart_started` means typing the first text into an empty grid.** Loading a template sends `template_selected` instead, so the two don't double count. Printing with Ctrl+P is not counted as `print_clicked`.
 - **`about.html`, `privacy.html`, `contact.html`** are linked from every footer. Contact goes through Gumroad; no email address is published.
+
+---
+
+## Spreadsheet version (added 2026-12-22)
+
+- **Free file:** `harada-method-template.xlsx`, one blank chart plus a how-to tab, linked from `harada-method-template-excel-google-sheets.html`. No email wall.
+- **Themes are typed once** in the center block; the outer blocks mirror them by formula, same rule as the app.
+- The `.xlsx` files are generated, not edited by hand. **The generator and the paid file live outside this repo on purpose: Netlify serves every file here publicly.** Never copy them in.
+- The app does not import or export `.xlsx`; the share-link and localStorage formats are untouched.

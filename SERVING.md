@@ -10,7 +10,7 @@ From this folder:
 ```
 python3 -m http.server 8080
 ```
-Then open **http://localhost:8080** (on WSL2, open it in your Windows browser — `localhost` forwards).
+Then open **http://localhost:8080** in your browser.
 To test on your phone on the same Wi-Fi, find your machine's LAN IP and visit `http://<that-ip>:8080`.
 
 ## 3. Host it online (share with followers)
