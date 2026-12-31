@@ -31,7 +31,7 @@
     --paper-2:#fffdfa;
     --ink:#1b1916;
     --ink-soft:#6c6760;
-    --ink-faint:#a7a299;
+    --ink-faint:#6c6760;
     --line:#e1dbd0;
     --line-strong:#3a352e;
     --seal:#c0392b;       /* vermillion accent */
@@ -159,6 +159,8 @@
   }
   .license-form input:focus{border-color:var(--seal);background:#fff}
   .license-msg{flex-basis:100%;margin:2px 0 0;font-size:12.5px;color:var(--seal);min-height:1em}
+  .license-privacy{flex-basis:100%;margin:0;font-size:12px;color:var(--ink-soft)}
+  .license-privacy a{color:var(--seal)}
   button.linkish{font:inherit;border:none;background:none;padding:0;color:var(--ink-soft);text-decoration:underline;cursor:pointer}
 
   /* ---------- explanation ---------- */
@@ -376,9 +378,11 @@
     body.print-blank .cell .txt{display:none}
     body.print-blank .cell.empty::after{content:""}
   }
+.skip-link{position:absolute;left:-9999px;top:0;background:var(--ink);color:#fff;padding:10px 14px;border-radius:0 0 8px 0;z-index:100}.skip-link:focus{left:0}
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <header>
     <div class="brand">
       <h1 class="kicker">Open Window 64 · Ohtani Mandala Chart Maker</h1>
@@ -419,7 +423,7 @@
     </div>
   </div>
 
-  <main>
+  <main id="main">
     <div class="legend" id="gridLegend">
       <span><i class="dot core"></i> Main goal</span>
       <span><i class="dot theme"></i> 8 themes</span>
@@ -487,11 +491,12 @@
   </main>
 
   <footer>
-    The Harada Method's Mandalart: one central goal, eight supporting themes, sixty-four concrete actions.
+    <strong>Open Window 64</strong> is an independent tool. It is not affiliated with or endorsed by Takashi Harada or Shohei Ohtani.
+    <br>The Harada Method's Mandalart: one central goal, eight supporting themes, sixty-four concrete actions.
     Your charts stay on your device — sharing puts the chart in the link itself.
     Because nothing is stored on a server, clearing your browser data (or 7 days without a visit in Safari) erases your charts. Use <strong>Charts → Export backup</strong> to keep a copy.
     <span id="proStatus"></span>
-    <br><a href="/about.html">About</a> · <a href="/privacy.html">Privacy</a> · <a href="/contact.html">Contact</a>
+    <br><a href="/about.html">About</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/refund-policy.html">Refund policy</a> · <a href="/contact.html">Contact</a>
   </footer>
 
   <div id="backdrop"></div>
@@ -553,6 +558,7 @@
       <form class="license-form" id="licenseForm">
         <label for="licenseInput">Already bought? Paste the license key from your Gumroad receipt.</label>
         <input id="licenseInput" autocomplete="off" spellcheck="false" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX" />
+        <p class="license-privacy">Your key is sent to Gumroad to verify your purchase. <a href="/privacy.html">Privacy Policy</a></p>
         <button class="btn" id="licenseBtn" type="submit">Activate</button>
         <p class="license-msg" id="licenseMsg" role="status"></p>
       </form>

@@ -42,13 +42,15 @@
   main a,footer a{color:var(--seal);text-underline-offset:3px}
   .lede{font-size:19px;line-height:1.55;color:var(--ink-soft)}
   footer{padding-top:34px;padding-bottom:44px;font-size:13px;line-height:1.5;color:var(--ink-soft)}
+.skip-link{position:absolute;left:-9999px;top:0;background:var(--ink);color:#fff;padding:10px 14px;border-radius:0 0 8px 0;z-index:100}.skip-link:focus{left:0}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <header>
   <a class="kicker" href="/">Open Window 64</a>
 </header>
-<main>
+<main id="main">
 <h1>About Open Window 64</h1>
   <p class="lede">A free tool for turning one goal into eight themes and 64 actions, on a single page.</p>
   <p>I'm Diego Guisande, and I built and run this site. The 9×9 chart comes from the Harada Method, a goal-setting system created by Japanese coach Takashi Harada. It is best known outside Japan because Shohei Ohtani filled one out in high school.</p>
@@ -66,7 +68,7 @@
 </main>
 <footer>
   <a href="/">Open Window 64</a> is an independent tool. It is not affiliated with or endorsed by Takashi Harada or Shohei Ohtani.
-  <br><a href="/about.html">About</a> · <a href="/privacy.html">Privacy</a> · <a href="/contact.html">Contact</a>
+  <br><a href="/about.html">About</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/refund-policy.html">Refund policy</a> · <a href="/contact.html">Contact</a>
 </footer>
 <script data-goatcounter="https://diegoguisande.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>

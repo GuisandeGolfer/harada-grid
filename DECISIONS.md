@@ -117,3 +117,14 @@ After you've poked at it, tell me what to fix or refine.
 - **Themes are typed once** in the center block; the outer blocks mirror them by formula, same rule as the app.
 - The `.xlsx` files are generated, not edited by hand. **The generator and the paid file live outside this repo on purpose: Netlify serves every file here publicly.** Never copy them in.
 - The app does not import or export `.xlsx`; the share-link and localStorage formats are untouched.
+
+---
+
+## Legal pages and accessibility fixes (added 2026-12-31)
+
+- **New pages:** `terms.html` (operator Diego Guisande, California law, $9 one-time Pro, no affiliation with Harada/Ohtani) and `refund-policy.html` (14-day, no-questions refund on Pro, processed through Gumroad). Both linked from every footer and added to `sitemap.xml`.
+- **Privacy expanded:** controller/operator identity, cookies/local-storage section (no cookies; GoatCounter cookieless), retention, EU/UK legal basis and opt-out, rights, international transfers, children, changes. Contact stays Gumroad-only per Diego's decision; no email or postal address is published.
+- **Index disclaimer added:** the main page footer now carries the non-affiliation disclaimer already present on the other pages.
+- **License form notice:** the Pro activation form now says the key is sent to Gumroad to verify and links the Privacy Policy.
+- **Accessibility:** darkened `--ink-faint` to `#6c6760` (footer/placeholder contrast now 5.11:1, was 2.31:1) and added a "Skip to content" link on every page.
+- **Not legal advice:** Terms, refund policy and privacy changes are drafts for a lawyer to review before relying on them.
