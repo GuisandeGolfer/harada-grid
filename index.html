@@ -21,7 +21,7 @@
 <meta name="twitter:title" content="Ohtani Mandala Chart Maker: Free 9×9 Goal Grid" />
 <meta name="twitter:description" content="Make the 64-action goal chart Shohei Ohtani used in high school. Free, no sign-up." />
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Open Window 64","alternateName":["Ohtani Mandala Chart Maker","Harada Method Goal Grid"],"url":"https://harada-grid.com/","applicationCategory":"LifestyleApplication","operatingSystem":"Any (web browser)","description":"Free online maker for the 9×9 mandala chart (Harada Method / Open Window 64) that Shohei Ohtani used to plan his goals in high school.","offers":[{"@type":"Offer","price":"0","priceCurrency":"USD","name":"Free"},{"@type":"Offer","price":"9","priceCurrency":"USD","name":"Pro (one-time)"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a mandala chart?","acceptedAnswer":{"@type":"Answer","text":"A mandala chart (also called a Mandalart or “Open Window 64”) is a 9×9 grid for breaking one big goal into eight supporting themes and 64 concrete actions. The center 3×3 block holds your goal and themes. Each theme is then repeated at the center of an outer block, surrounded by its eight actions."}},{"@type":"Question","name":"What is the Harada Method?","acceptedAnswer":{"@type":"Answer","text":"The Harada Method is a goal-achievement system developed by Takashi Harada, a former track coach in Japan. The 64-cell chart is its best-known tool. It's used by athletes, students, and businesses to turn a long-term goal into daily habits."}},{"@type":"Question","name":"Is it free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Making, saving, sharing, printing, and exporting a chart is free, with no sign-up. An optional one-time Pro upgrade adds unlimited saved charts and eight premium filled-in templates, including an Ohtani-style chart."}},{"@type":"Question","name":"Where is my chart saved?","acceptedAnswer":{"@type":"Answer","text":"Only in your browser on this device. Your chart is never sent to a server. Clearing your browser data, or 7 days without a visit in Safari, erases it, so use Charts → Export backup to keep a copy."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a mandala chart?","acceptedAnswer":{"@type":"Answer","text":"A mandala chart (also called a Mandalart or “Open Window 64”) is a 9×9 grid for breaking one big goal into eight supporting themes and 64 concrete actions. The center 3×3 block holds your goal and themes. Each theme is then repeated at the center of an outer block, surrounded by its eight actions."}},{"@type":"Question","name":"What is the Harada Method?","acceptedAnswer":{"@type":"Answer","text":"The Harada Method is a goal-achievement system developed by Takashi Harada, a former track coach in Japan. The 64-cell chart is its best-known tool. It's used by athletes, students, and businesses to turn a long-term goal into daily habits."}},{"@type":"Question","name":"Is it free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Making, saving, sharing, printing, and exporting a chart is free, with no sign-up. An optional one-time Pro upgrade adds unlimited saved charts, eight premium filled-in templates (including an Ohtani-style chart), and a downloadable 13-week Excel and Google Sheets tracker."}},{"@type":"Question","name":"Where is my chart saved?","acceptedAnswer":{"@type":"Answer","text":"Only in your browser on this device. Your chart is never sent to a server. Clearing your browser data, or 7 days without a visit in Safari, erases it, so use Charts → Export backup to keep a copy."}}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -219,6 +219,20 @@
   }
   .empty-guide p{margin:0;font-size:13.5px;line-height:1.4;color:var(--ink)}
   .empty-guide strong{font-weight:700}
+  .export-nudge{
+    display:flex;align-items:center;justify-content:space-between;gap:14px;
+    margin:0 2px 16px;padding:12px 14px 12px 16px;border:1px solid #c0392b33;
+    border-radius:10px;background:var(--seal-soft);
+  }
+  .export-nudge p{margin:0;font-size:13.5px;line-height:1.4;color:var(--ink)}
+  .export-nudge strong{font-weight:700}
+  .export-nudge-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+  .export-nudge .btn{font-size:12.5px;padding:7px 12px}
+  .export-nudge .closex{
+    border:none;background:none;color:var(--ink-soft);font-size:20px;line-height:1;
+    cursor:pointer;padding:4px 6px;border-radius:6px;
+  }
+  .export-nudge .closex:hover{color:var(--ink);background:rgba(27,25,22,.06)}
 
   .grid-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px;margin:0 -4px}
   .grid{
@@ -336,7 +350,7 @@
     .template-list{grid-template-columns:1fr;padding:14px 18px 18px}
     .how-it-works{padding:22px 18px}
     .how-steps{grid-template-columns:1fr;gap:10px}
-    .empty-guide{align-items:flex-start;flex-direction:column}
+    .empty-guide,.export-nudge{align-items:flex-start;flex-direction:column}
   }
 
   @media print{
@@ -344,7 +358,7 @@
     body{background:#fff;min-height:0}
     header,main{width:100%;max-width:none;margin:0;padding-left:0;padding-right:0}
     header{padding-top:0;padding-bottom:14px;display:block}
-    .actions,.legend,.empty-guide,.how-it-works,.ribbon,footer,#backdrop,#card,#toast,.template-dialog{display:none !important}
+    .actions,.legend,.empty-guide,.export-nudge,.how-it-works,.ribbon,footer,#backdrop,#card,#toast,.template-dialog{display:none !important}
     .kicker{font-size:8pt}
     .title-input{width:100%;font-size:22pt;border:0 !important;padding-top:5px}
     main{padding-top:0;padding-bottom:0}
@@ -416,6 +430,13 @@
       <p><strong>Start in the center.</strong> Name your main goal first, then work outward through the eight themes and their actions.</p>
       <button class="btn primary" id="btnStartGoal">Write my main goal</button>
     </div>
+    <div class="export-nudge hidden" id="exportNudge" role="region" aria-label="Pro spreadsheet tracker">
+      <p><strong>Track your 64 actions week by week.</strong> Pro ($9 once, no account) includes a linked 13-week Excel &amp; Google Sheets tracker, 8 filled-in templates, and unlimited saved charts.</p>
+      <div class="export-nudge-actions">
+        <button class="btn primary" type="button" id="exportNudgeBtn">See what's in Pro</button>
+        <button class="closex" type="button" id="exportNudgeClose" aria-label="Dismiss">×</button>
+      </div>
+    </div>
     <div class="grid-scroll">
       <div class="grid" id="grid" aria-label="Open Window 64 goal grid" aria-describedby="gridLegend"></div>
     </div>
@@ -451,7 +472,7 @@
         </details>
         <details>
           <summary>Is it free?</summary>
-          <p>Yes. Making, saving, sharing, printing, and exporting a chart is free, with no sign-up. An optional one-time Pro upgrade adds unlimited saved charts and eight premium filled-in templates, including an Ohtani-style chart.</p>
+          <p>Yes. Making, saving, sharing, printing, and exporting a chart is free, with no sign-up. An optional one-time Pro upgrade adds unlimited saved charts, eight premium filled-in templates (including an Ohtani-style chart), and a downloadable 13-week Excel and Google Sheets tracker.</p>
         </details>
         <details>
           <summary>Where is my chart saved?</summary>
@@ -522,10 +543,10 @@
       <div class="pro-preview" id="proPreview" hidden></div>
       <div>
       <ul>
-        <li><strong>No account, no subscription.</strong> One $9 payment; the same key unlocks Pro on every device.</li>
-        <li><strong>Unlimited saved charts</strong>: career, health, business, side project. Switch in one click.</li>
+        <li><strong>Excel &amp; Google Sheets 13-week tracker</strong>: downloadable <code>.xlsx</code> workbook with a blank chart, weekly tracker linked to all 64 actions, and 8 filled-in example charts.</li>
+        <li><strong>Unlimited saved charts</strong> in the app: career, health, business, side project. Switch in one click.</li>
         <li><strong>8 premium templates</strong>, including an Ohtani-style first-round-pick chart, a debt-free plan, and a book-writing plan.</li>
-        <li>Copies of shared charts are kept as new charts instead of replacing yours.</li>
+        <li><strong>One $9 payment, no account, no subscription.</strong> The same key works on every device, and copies of shared charts save as new charts.</li>
         <li>The free chart, share links, image, and print stay free forever.</li>
       </ul>
       <a class="btn primary" id="proBuy" target="_blank" rel="noopener">Get Pro: $9 one-time</a>
@@ -974,7 +995,7 @@
       b.setAttribute("aria-label",name?`${kind}: ${name}. Activate to ${action}.`:`Empty ${kind}. Activate to ${action}.`);
     }
     document.getElementById("title").value = state.title;
-    document.getElementById("emptyGuide").classList.toggle("hidden",readOnly||hasGridContent());
+    document.getElementById("emptyGuide").classList.toggle("hidden",readOnly||hasGridContent()||!document.getElementById("exportNudge").classList.contains("hidden"));
   }
   function moveGridFocus(e,R,C){
     const moves={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]};
@@ -1162,7 +1183,7 @@
     const url=cv.toDataURL("image/png");
     const a=document.createElement("a"); a.href=url;
     a.download=(state.title||"open-window-64").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+".png";
-    a.click(); toast("Image saved"); track("png_exported");
+    a.click(); toast("Image saved"); track("png_exported"); showExportNudge();
   }
   function roundRect(x,px,py,w,h,r){ x.beginPath(); x.moveTo(px+r,py); x.arcTo(px+w,py,px+w,py+h,r); x.arcTo(px+w,py+h,px,py+h,r); x.arcTo(px,py+h,px,py,r); x.arcTo(px,py,px+w,py,r); x.closePath(); }
   function wrapText(ctx,text,cx,cy,maxW,lh){
@@ -1252,17 +1273,34 @@
     el.textContent="";
     if(isPro()){ el.textContent="· Pro unlocked. Thank you!"; return; }
     const b=document.createElement("button");
-    b.type="button"; b.className="linkish"; b.textContent="Get Pro: unlimited charts + 8 premium templates";
+    b.type="button"; b.className="linkish"; b.textContent="Get Pro: 13-week Excel/Sheets tracker, 8 templates + unlimited charts";
     b.addEventListener("click",()=>openPro(""));
     el.append("· ",b);
   }
+  const exportNudge=document.getElementById("exportNudge");
+  let exportNudgeShown=false;
+  function hideExportNudge(){
+    exportNudge.classList.add("hidden");
+    document.getElementById("emptyGuide").classList.toggle("hidden",readOnly||hasGridContent());
+  }
+  function showExportNudge(){
+    if(exportNudgeShown||isPro()) return;
+    exportNudgeShown=true;
+    exportNudge.classList.remove("hidden");
+    document.getElementById("emptyGuide").classList.add("hidden");
+  }
+  document.getElementById("exportNudgeBtn").addEventListener("click",()=>{
+    hideExportNudge();
+    openPro("Pro includes a downloadable 13-week Excel & Google Sheets tracker linked to all 64 actions.");
+  });
+  document.getElementById("exportNudgeClose").addEventListener("click",hideExportNudge);
   document.getElementById("licenseForm").addEventListener("submit",async e=>{
     e.preventDefault();
     const btn=document.getElementById("licenseBtn");
     btn.disabled=true; licenseMsg.textContent="Checking…";
     try{
       await activateLicense(document.getElementById("licenseInput").value);
-      loadLibrary(); saveLibrary(); paintProStatus();
+      loadLibrary(); saveLibrary(); paintProStatus(); hideExportNudge();
       proDialog.close(); toast("Pro unlocked. Thank you!");
       const then=afterUnlock; afterUnlock=null; if(then) then();
     }catch(err){ licenseMsg.textContent=err.message; }
@@ -1367,6 +1405,7 @@
     requestAnimationFrame(()=>{
       window.print();
       document.body.classList.remove("print-blank");
+      showExportNudge();
     });
   }
   document.getElementById("title").addEventListener("input",e=>{ state.title=e.target.value; save(); });
