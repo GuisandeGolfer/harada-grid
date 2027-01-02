@@ -10,16 +10,16 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://harada-grid.com/" />
 <meta property="og:site_name" content="Open Window 64" />
-<meta property="og:title" content="Ohtani Mandala Chart Maker: Free 9×9 Goal Grid" />
-<meta property="og:description" content="Make the 64-action goal chart Shohei Ohtani used in high school. Free, no sign-up. Share it or print it." />
+<meta property="og:title" content="He wrote 64 tiny habits at 15. Then he became Shohei Ohtani." />
+<meta property="og:description" content="The 9×9 goal chart behind his first-round draft pick — free, no sign-up. Name one goal, get 8 themes and 64 concrete actions." />
 <meta property="og:image" content="https://harada-grid.com/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="A 9×9 Harada Method goal chart next to the headline: Make the goal chart Ohtani used in high school" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://harada-grid.com/og-image.png" />
-<meta name="twitter:title" content="Ohtani Mandala Chart Maker: Free 9×9 Goal Grid" />
-<meta name="twitter:description" content="Make the 64-action goal chart Shohei Ohtani used in high school. Free, no sign-up." />
+<meta name="twitter:title" content="He wrote 64 tiny habits at 15. Then he became Shohei Ohtani." />
+<meta name="twitter:description" content="The 9×9 goal chart behind Shohei Ohtani's first-round draft pick. Free, no sign-up. Name one goal, get 64 actions." />
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Open Window 64","alternateName":["Ohtani Mandala Chart Maker","Harada Method Goal Grid"],"url":"https://harada-grid.com/","applicationCategory":"LifestyleApplication","operatingSystem":"Any (web browser)","description":"Free online maker for the 9×9 mandala chart (Harada Method / Open Window 64) that Shohei Ohtani used to plan his goals in high school.","offers":[{"@type":"Offer","price":"0","priceCurrency":"USD","name":"Free"},{"@type":"Offer","price":"9","priceCurrency":"USD","name":"Pro (one-time)"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a mandala chart?","acceptedAnswer":{"@type":"Answer","text":"A mandala chart (also called a Mandalart or “Open Window 64”) is a 9×9 grid for breaking one big goal into eight supporting themes and 64 concrete actions. The center 3×3 block holds your goal and themes. Each theme is then repeated at the center of an outer block, surrounded by its eight actions."}},{"@type":"Question","name":"What is the Harada Method?","acceptedAnswer":{"@type":"Answer","text":"The Harada Method is a goal-achievement system developed by Takashi Harada, a former track coach in Japan. The 64-cell chart is its best-known tool. It's used by athletes, students, and businesses to turn a long-term goal into daily habits."}},{"@type":"Question","name":"Is it free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Making, saving, sharing, printing, and exporting a chart is free, with no sign-up. An optional one-time Pro upgrade adds unlimited saved charts, eight premium filled-in templates (including an Ohtani-style chart), and a downloadable 13-week Excel and Google Sheets tracker."}},{"@type":"Question","name":"Where is my chart saved?","acceptedAnswer":{"@type":"Answer","text":"Only in your browser on this device. Your chart is never sent to a server. Clearing your browser data, or 7 days without a visit in Safari, erases it, so use Charts → Export backup to keep a copy."}}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -62,7 +62,7 @@
     font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--seal);
     font-weight:600;display:flex;align-items:center;gap:9px;
   }
-  h1.kicker{margin:0;line-height:1.5}
+  h1.kicker,p.kicker{margin:0;line-height:1.5}
   .kicker::before{content:"";width:18px;height:1px;background:var(--seal);display:inline-block}
   .title-input{
     font-family:"Fraunces",serif;font-weight:600;font-size:clamp(26px,4.4vw,40px);
@@ -85,6 +85,19 @@
   button.btn.primary,a.btn.primary{background:var(--seal);color:#fff;border-color:var(--seal)}
   button.btn.primary:hover,a.btn.primary:hover{background:#a93226}
   button.btn svg{width:15px;height:15px}
+
+  /* ---------- landing hero ---------- */
+  .hero{max-width:980px;margin:0 auto;padding:34px 20px 10px}
+  .hero-title{
+    font-family:"Fraunces",serif;font-weight:600;letter-spacing:-.02em;
+    font-size:clamp(32px,5.6vw,52px);line-height:1.05;margin:0 0 14px;max-width:18em;
+  }
+  .hero-sub{font-size:clamp(16px,2.2vw,19px);line-height:1.45;color:var(--ink-soft);margin:0 0 20px;max-width:38em}
+  .hero-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+  .hero-actions .btn{padding:12px 18px;font-size:14px}
+  .hero-trust{display:flex;gap:6px 16px;flex-wrap:wrap;list-style:none;padding:0;margin:0;font-size:12.5px;color:var(--ink-soft)}
+  .hero-trust li::before{content:"·";color:var(--seal);font-weight:700;margin-right:6px}
+  .hero + header{padding-top:22px}
 
   /* ---------- template picker ---------- */
   .template-dialog{
@@ -182,6 +195,21 @@
   }
   .how-it-works.ohtani{margin-top:18px}
   .how-it-works.ohtani .how-intro + .how-intro{margin-top:12px}
+  .proof-quote{font-family:"Fraunces",serif;font-weight:600;font-size:clamp(22px,3.4vw,30px);line-height:1.2;margin:6px 0 14px}
+
+  /* ---------- pricing + final CTA ---------- */
+  .pricing{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+  .tier{border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:18px}
+  .tier.pro{border-color:var(--seal);background:#fff}
+  .tier h3{font:600 20px/1.2 "Fraunces",serif;margin:0 0 2px}
+  .tier .price{font:600 28px/1.1 "Fraunces",serif;margin:2px 0 10px}
+  .tier ul{margin:0 0 14px;padding-left:18px;font-size:13.5px;line-height:1.55;color:var(--ink-soft)}
+  .tier li{margin-bottom:5px}
+  .tier .tier-note{margin:0;font-size:12px;color:var(--ink-faint)}
+  .final-cta{text-align:center;margin:34px 4px 0;padding:30px 20px;border:1px solid var(--line);border-radius:14px;background:rgba(255,253,250,.72)}
+  .final-cta h2{font:600 clamp(26px,4vw,38px)/1.1 "Fraunces",serif;letter-spacing:-.015em;margin:0 0 8px}
+  .final-cta p{color:var(--ink-soft);font-size:14.5px;margin:0 0 18px}
+  .final-cta .btn{padding:12px 18px;font-size:14px}
   .faq{margin-top:22px;border-top:1px solid var(--line)}
   .faq details{border-bottom:1px solid var(--line);padding:12px 2px}
   .faq summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--ink)}
@@ -352,6 +380,8 @@
     .template-list{grid-template-columns:1fr;padding:14px 18px 18px}
     .how-it-works{padding:22px 18px}
     .how-steps{grid-template-columns:1fr;gap:10px}
+    .pricing{grid-template-columns:1fr}
+    .hero{padding-top:24px}
     .empty-guide,.export-nudge{align-items:flex-start;flex-direction:column}
   }
 
@@ -360,7 +390,7 @@
     body{background:#fff;min-height:0}
     header,main{width:100%;max-width:none;margin:0;padding-left:0;padding-right:0}
     header{padding-top:0;padding-bottom:14px;display:block}
-    .actions,.legend,.empty-guide,.export-nudge,.how-it-works,.ribbon,footer,#backdrop,#card,#toast,.template-dialog{display:none !important}
+    .actions,.legend,.empty-guide,.export-nudge,.how-it-works,.hero,.final-cta,.ribbon,footer,#backdrop,#card,#toast,.template-dialog{display:none !important}
     .kicker{font-size:8pt}
     .title-input{width:100%;font-size:22pt;border:0 !important;padding-top:5px}
     main{padding-top:0;padding-bottom:0}
@@ -383,9 +413,22 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+  <section class="hero" aria-labelledby="heroTitle">
+    <h1 class="hero-title" id="heroTitle">He wrote 64 tiny habits at 15. Then he became Shohei Ohtani.</h1>
+    <p class="hero-sub">The 9×9 goal chart behind his first-round draft pick — free, no sign-up. Name one goal, get 8 themes and 64 concrete actions you can start this week.</p>
+    <div class="hero-actions">
+      <button class="btn primary" id="btnHeroGoal" type="button">Write my main goal →</button>
+      <a class="btn" href="/ohtani-goal-sheet.html">See Ohtani's chart</a>
+    </div>
+    <ul class="hero-trust">
+      <li>Free forever</li>
+      <li>No account</li>
+      <li>Stays in your browser</li>
+    </ul>
+  </section>
   <header>
     <div class="brand">
-      <h1 class="kicker">Open Window 64 · Ohtani Mandala Chart Maker</h1>
+      <p class="kicker">Open Window 64 · Ohtani Mandala Chart Maker</p>
       <input id="title" class="title-input" maxlength="80" placeholder="Name your chart…" aria-label="Chart title" />
     </div>
     <div class="actions" id="editActions">
@@ -430,10 +473,6 @@
       <span><i class="dot action"></i> 64 actions</span>
       <span style="color:var(--ink-faint)">· tap a square to write its name &amp; notes</span>
     </div>
-    <div class="empty-guide hidden" id="emptyGuide">
-      <p><strong>Start in the center.</strong> Name your main goal first, then work outward through the eight themes and their actions.</p>
-      <button class="btn primary" id="btnStartGoal">Write my main goal</button>
-    </div>
     <div class="export-nudge hidden" id="exportNudge" role="region" aria-label="Pro spreadsheet tracker">
       <p><strong>Track your 64 actions week by week.</strong> Pro ($9 once, no account) includes a linked 13-week Excel &amp; Google Sheets tracker, 8 filled-in templates, and unlimited saved charts.</p>
       <div class="export-nudge-actions">
@@ -445,12 +484,12 @@
       <div class="grid" id="grid" aria-label="Open Window 64 goal grid" aria-describedby="gridLegend"></div>
     </div>
     <section class="how-it-works" aria-labelledby="howTitle">
-      <h2 id="howTitle">How the 9×9 chart works</h2>
-      <p class="how-intro">Start with one meaningful goal, identify the eight areas that make it achievable, then turn every area into eight actions you can actually take.</p>
+      <h2 id="howTitle">One goal in the center. 64 actions around it.</h2>
+      <p class="how-intro">The chart is a 9×9 grid — one main goal, eight themes that support it, and eight concrete actions under every theme. Ten minutes to fill in. No blank-page paralysis.</p>
       <ol class="how-steps">
-        <li><strong><span class="step-number">1</span>Set the main goal</strong>Write the result you want in the dark center square. Make it specific enough to recognize when you reach it.</li>
-        <li><strong><span class="step-number">2</span>Choose eight themes</strong>Use the red-outlined squares for the skills, systems, or conditions that support the goal. Each theme is mirrored in an outer block.</li>
-        <li><strong><span class="step-number">3</span>Define 64 actions</strong>Add eight concrete actions around every mirrored theme. Those small steps turn the chart from an idea into an action plan.</li>
+        <li><strong><span class="step-number">1</span>Name the goal</strong>Write the result you want in the dark center square. Specific enough to recognize when you hit it.</li>
+        <li><strong><span class="step-number">2</span>Pick 8 themes</strong>The skills, systems, or conditions that make the goal possible. Each one gets its own block.</li>
+        <li><strong><span class="step-number">3</span>List 64 actions</strong>Eight small moves under each theme. That's the difference between a wish and a plan.</li>
       </ol>
       <div class="print-note">
         <button class="btn" id="btnBlankPrint">
@@ -461,10 +500,11 @@
       </div>
     </section>
     <section class="how-it-works ohtani" aria-labelledby="ohtaniTitle">
-      <h2 id="ohtaniTitle">Shohei Ohtani's goal chart</h2>
-      <p class="how-intro">In his first year at Hanamaki Higashi High School, a teenage Shohei Ohtani filled out a 9×9 mandala chart. His coach used the Harada Method, a goal-setting system created by Japanese coach Takashi Harada. Ohtani's center square read <em>“first-round draft pick by 8 teams.”</em> Around it he placed eight themes: body, control, sharpness, a 160 km/h fastball, pitch variety, mentality, character, and luck.</p>
-      <p class="how-intro">The surprising part is the luck block. His actions there were things like picking up litter, greeting people, cleaning his room, reading books, and respecting umpires. The chart treats character and habits as part of the goal, not extras. He went on to throw 160 km/h in high school and become a first-round pick.</p>
-      <p class="how-intro">This tool builds the same chart: one goal in the center, eight themes around it, and 64 actions. Write yours above, share it with a link, or print it.</p>
+      <h2 id="ohtaniTitle">It's not a gimmick. A teenager actually filled one in.</h2>
+      <p class="proof-quote">“First-round draft pick by 8 teams.”</p>
+      <p class="how-intro">That's what Shohei Ohtani wrote in the center of his mandala chart in his first year at Hanamaki Higashi High School. Around it: body, control, sharpness, a 160 km/h fastball, pitch variety, mentality, character, and luck.</p>
+      <p class="how-intro">The luck block is the part people remember — picking up litter, greeting people, cleaning his room, reading books, respecting umpires. Character and habits weren't extras; they were on the chart. He went on to throw 160 km/h in high school and become a first-round pick.</p>
+      <p class="how-intro">The Harada Method was created by Takashi Harada, a former Japanese track coach. This tool builds the same 9×9 chart for any goal. <a href="/ohtani-goal-sheet.html" style="color:var(--seal)">See the reconstructed Ohtani sheet →</a></p>
       <div class="faq">
         <details>
           <summary>What is a mandala chart?</summary>
@@ -483,6 +523,48 @@
           <p>Only in your browser on this device. Your chart is never sent to a server. Clearing your browser data, or 7 days without a visit in Safari, erases it, so use Charts → Export backup to keep a copy.</p>
         </details>
       </div>
+    </section>
+    <section class="how-it-works" aria-labelledby="whyTitle">
+      <h2 id="whyTitle">Your resolution isn't failing. It's just one sentence.</h2>
+      <p class="how-intro">A goal that lives in a notes app has no next move. A chart gives you 64 next moves — small enough to do on a Tuesday, specific enough to check off. That's why athletes, students, and teams still use the Harada Method decades after it was written.</p>
+      <p class="how-intro">And if you want to track those 64 actions week by week, Pro adds a linked 13-week Excel &amp; Google Sheets tracker — one $9 payment, no subscription.</p>
+    </section>
+    <section class="how-it-works" aria-labelledby="priceTitle">
+      <h2 id="priceTitle">The chart is free. Pro is $9, once.</h2>
+      <div class="pricing">
+        <div class="tier">
+          <h3>Free</h3>
+          <p class="price">$0</p>
+          <ul>
+            <li>Build a 9×9 chart in your browser</li>
+            <li>Share it with a link</li>
+            <li>Save it as a PNG or print it</li>
+            <li>No account, ever</li>
+          </ul>
+          <p class="tier-note">The free chart, share links, image, and print stay free forever.</p>
+        </div>
+        <div class="tier pro">
+          <h3>Pro</h3>
+          <p class="price">$9 once</p>
+          <ul>
+            <li>Unlimited saved charts</li>
+            <li>8 filled-in premium templates (incl. an Ohtani-style chart)</li>
+            <li>13-week Excel &amp; Google Sheets tracker</li>
+            <li>Same key on every device, no account</li>
+          </ul>
+          <button class="btn primary" id="btnPricingPro" type="button">Get Pro — $9 once</button>
+        </div>
+      </div>
+    </section>
+    <section class="how-it-works" aria-labelledby="trustTitle">
+      <h2 id="trustTitle">Your chart stays on your device.</h2>
+      <p class="how-intro">There's no server, no account, and no tracking of what you write in your chart. It's saved in this browser; share links carry the chart inside the link itself so only people you send it to can read it.</p>
+      <p class="how-intro">We'll say the honest part too: clear your browser data — or go 7 days without a visit in Safari — and the chart is gone. Use <strong>Charts → Export backup</strong> to keep a copy. Open Window 64 is an independent tool, not affiliated with Takashi Harada or Shohei Ohtani.</p>
+    </section>
+    <section class="final-cta" aria-labelledby="startTitle">
+      <h2 id="startTitle">Start in the center.</h2>
+      <p>Name one goal. Work outward. 64 actions is a lot less scary than “figure out my life.”</p>
+      <button class="btn primary" id="btnFinalGoal" type="button">Write my main goal — free →</button>
     </section>
     <p class="legend" style="margin:20px 6px 0;font-size:14.5px"><a href="/how-to-fill-out-open-window-64.html" style="color:var(--seal)">How to fill out an Open Window 64 chart, with a complete 64-action example</a></p>
     <p class="legend" style="margin:10px 6px 0;font-size:14.5px"><a href="/harada-method-fitness-goal-example.html" style="color:var(--seal)">Harada Method example: a fitness goal, from “get in shape” to a first 5K</a></p>
@@ -1001,7 +1083,6 @@
       b.setAttribute("aria-label",name?`${kind}: ${name}. Activate to ${action}.`:`Empty ${kind}. Activate to ${action}.`);
     }
     document.getElementById("title").value = state.title;
-    document.getElementById("emptyGuide").classList.toggle("hidden",readOnly||hasGridContent()||!document.getElementById("exportNudge").classList.contains("hidden"));
   }
   function moveGridFocus(e,R,C){
     const moves={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]};
@@ -1287,13 +1368,11 @@
   let exportNudgeShown=false;
   function hideExportNudge(){
     exportNudge.classList.add("hidden");
-    document.getElementById("emptyGuide").classList.toggle("hidden",readOnly||hasGridContent());
   }
   function showExportNudge(){
     if(exportNudgeShown||isPro()) return;
     exportNudgeShown=true;
     exportNudge.classList.remove("hidden");
-    document.getElementById("emptyGuide").classList.add("hidden");
   }
   document.getElementById("exportNudgeBtn").addEventListener("click",()=>{
     hideExportNudge();
@@ -1404,7 +1483,13 @@
   document.getElementById("btnTemplates").addEventListener("click",()=>templateDialog.showModal());
   document.getElementById("templateClose").addEventListener("click",()=>templateDialog.close());
   templateDialog.addEventListener("click",e=>{ if(e.target===templateDialog) templateDialog.close(); });
-  document.getElementById("btnStartGoal").addEventListener("click",()=>openCard(4,4,cellEls[4][4]));
+  function startGoal(){
+    if(readOnly) document.getElementById("btnMine").click();
+    openCard(4,4,cellEls[4][4]);
+  }
+  document.getElementById("btnHeroGoal").addEventListener("click",startGoal);
+  document.getElementById("btnFinalGoal").addEventListener("click",startGoal);
+  document.getElementById("btnPricingPro").addEventListener("click",()=>openPro(""));
   function printChart(blankWorksheet){
     track("print_clicked");
     document.body.classList.toggle("print-blank",blankWorksheet);
